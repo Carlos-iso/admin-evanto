@@ -1,0 +1,31 @@
+<%- include('../partials/admin-start') %>
+<%
+  const page = Number(data.pagination.page || 1);
+  const totalPages = Number(data.pagination.totalPages || 1);
+%>
+
+<div class="card">
+  <h3>Activity Logs</h3>
+  <table>
+    <thead><tr><th>Action</th><th>Actor</th><th>Target</th><th>Date</th><th>IP</th></tr></thead>
+    <tbody>
+      <% data.items.forEach((log) => { %>
+      <tr>
+        <td><%= log.action %></td>
+        <td><%= log.actor ? log.actor.email : '-' %></td>
+        <td><%= log.targetType %> <%= log.targetId %></td>
+        <td><%= new Date(log.createdAt).toLocaleString() %></td>
+        <td><%= log.ip %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <% if (page > 1) { %><a href="/admin/logs?page=<%= page - 1 %>">Previous</a><% } %>
+    <span>Page <%= page %> of <%= totalPages %></span>
+    <% if (page < totalPages) { %><a href="/admin/logs?page=<%= page + 1 %>">Next</a><% } %>
+  </div>
+</div>
+
+<%- include('../partials/admin-end') %>

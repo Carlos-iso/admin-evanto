@@ -1,0 +1,47 @@
+<%- include('../partials/admin-start') %>
+
+<div class="stats-grid">
+  <div class="card metric-card"><h3>Total Users</h3><p><%= dashboard.usersCount %></p></div>
+  <div class="card metric-card"><h3>Total Roles</h3><p><%= dashboard.rolesCount %></p></div>
+  <div class="card metric-card"><h3>MRR</h3><p>$<%= dashboard.metrics.mrr %></p></div>
+  <div class="card metric-card"><h3>Churn Rate</h3><p><%= dashboard.metrics.churnRate %>%</p></div>
+</div>
+
+<div class="dashboard-grid mt-16">
+  <div class="card chart-panel">
+    <h3 class="panel-title">Statistics</h3>
+    <div class="chart-grid"></div>
+    <div class="chart-wave"></div>
+    <div class="chart-wave alt"></div>
+  </div>
+  <div class="card ring-panel">
+    <h3 class="panel-title">Current Goal</h3>
+    <div class="ring">
+      <div>
+        <span>42</span>
+        <small>% complete</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-16">
+  <h3 class="panel-title">Latest Users</h3>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Status</th><th>Created</th></tr>
+    </thead>
+    <tbody>
+      <% dashboard.latestUsers.forEach((u) => { %>
+        <tr>
+          <td><%= u.name %></td>
+          <td><%= u.email %></td>
+          <td><%= u.isActive ? 'Active' : 'Inactive' %></td>
+          <td><%= new Date(u.createdAt).toLocaleDateString() %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/admin-end') %>

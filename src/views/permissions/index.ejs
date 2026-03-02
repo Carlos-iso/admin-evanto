@@ -1,0 +1,64 @@
+<%- include('../partials/admin-start') %>
+<%
+  const page = Number(data.pagination.page || 1);
+  const totalPages = Number(data.pagination.totalPages || 1);
+  const search = filters.search || '';
+  const prevQs = `search=${encodeURIComponent(search)}&page=${Math.max(1, page-1)}`;
+  const nextQs = `search=${encodeURIComponent(search)}&page=${Math.min(totalPages, page+1)}`;
+%>
+
+<div class="card">
+  <h3>Permission Filters</h3>
+  <form method="get" class="row">
+    <input type="text" name="search" placeholder="Search permission" value="<%= search %>" />
+    <button type="submit">Apply</button>
+  </form>
+</div>
+
+<div class="card mt-16">
+  <h3>Create Permission</h3>
+  <form method="post" action="/admin/permissions" class="grid-2">
+    <input type="text" name="name" placeholder="Permission name" required />
+    <input type="text" name="slug" placeholder="permission.slug" required />
+    <input type="text" name="description" placeholder="Description" />
+    <button type="submit">Create</button>
+  </form>
+</div>
+
+<div class="card mt-16">
+  <h3>Permissions</h3>
+  <table>
+    <thead><tr><th>Name</th><th>Slug</th><th>Description</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% data.items.forEach((p) => { %>
+      <tr>
+        <td><%= p.name %></td>
+        <td><%= p.slug %></td>
+        <td><%= p.description %></td>
+        <td>
+          <details>
+            <summary>Edit</summary>
+            <form method="post" action="/admin/permissions/<%= p._id %>/update" class="grid-2">
+              <input type="text" name="name" value="<%= p.name %>" required />
+              <input type="text" name="slug" value="<%= p.slug %>" required />
+              <input type="text" name="description" value="<%= p.description || '' %>" />
+              <button type="submit">Save</button>
+            </form>
+            <form method="post" action="/admin/permissions/<%= p._id %>/delete" onsubmit="return confirm('Delete this permission?')">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </details>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <% if (page > 1) { %><a href="/admin/permissions?<%= prevQs %>">Previous</a><% } %>
+    <span>Page <%= page %> of <%= totalPages %></span>
+    <% if (page < totalPages) { %><a href="/admin/permissions?<%= nextQs %>">Next</a><% } %>
+  </div>
+</div>
+
+<%- include('../partials/admin-end') %>

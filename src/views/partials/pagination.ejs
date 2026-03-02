@@ -1,0 +1,12 @@
+<% if (pagination && pagination.totalPages > 1) { %>
+<div class="pagination">
+  <% const prev = pagination.page - 1; const next = pagination.page + 1; %>
+  <% if (pagination.page > 1) { %>
+    <a href="<%= baseUrl %>?<%= queryBuilder({ page: prev }) %>">Previous</a>
+  <% } %>
+  <span>Page <%= pagination.page %> of <%= pagination.totalPages %></span>
+  <% if (pagination.page < pagination.totalPages) { %>
+    <a href="<%= baseUrl %>?<%= queryBuilder({ page: next }) %>">Next</a>
+  <% } %>
+</div>
+<% } %>

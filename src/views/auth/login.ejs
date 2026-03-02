@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/public/css/styles.css" />
+  </head>
+  <body class="login-body">
+    <form class="card login-card" method="post" action="/admin/login">
+      <h1>Admin Login</h1>
+      <p>Access your management panel</p>
+      <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+      <label>Email</label>
+      <input type="email" name="email" value="<%= email %>" required />
+      <label>Password</label>
+      <input type="password" name="password" minlength="6" required />
+      <button type="submit">Login</button>
+      <small>Demo: admin@example.com / 123456</small>
+    </form>
+  </body>
+</html>

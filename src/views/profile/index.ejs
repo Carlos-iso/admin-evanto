@@ -1,0 +1,24 @@
+<%- include('../partials/admin-start') %>
+
+<div class="card">
+  <h3>Profile</h3>
+  <form method="post" action="/admin/profile/update" enctype="multipart/form-data" class="grid-2">
+    <input type="text" name="name" value="<%= profile.name %>" required />
+    <input type="email" name="email" value="<%= profile.email %>" required />
+    <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp" />
+    <button type="submit">Update Profile</button>
+  </form>
+
+  <% if (profile.avatar) { %><img class="avatar-lg" src="<%= profile.avatar %>" alt="avatar" /><% } %>
+</div>
+
+<div class="card mt-16">
+  <h3>Change Password</h3>
+  <form method="post" action="/admin/profile/password" class="grid-2">
+    <input type="password" name="currentPassword" placeholder="Current password" minlength="6" required />
+    <input type="password" name="newPassword" placeholder="New password" minlength="6" required />
+    <button type="submit">Change Password</button>
+  </form>
+</div>
+
+<%- include('../partials/admin-end') %>
